@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    border: 3px solid #0f0;
+    padding: 20px;
+    background: rgba(0, 255, 0, 0.05);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #0f0;
+    text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid #ffff00;
+    padding: 10px 20px;
+    background: rgba(255, 255, 0, 0.05);
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.2);
+    min-width: 120px;
+}
+
+.stat-box .label {
+    font-size: 0.8rem;
+    color: #ffff00;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.stat-box .value {
+    font-size: 1.8rem;
+    color: #ffff00;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.menu {
+    text-align: center;
+    border: 4px solid #0f0;
+    padding: 40px;
+    background: rgba(0, 255, 0, 0.08);
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+}
+
+.menu h2 {
+    font-size: 2rem;
+    color: #0f0;
+    text-shadow: 0 0 10px #0f0;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto;
+    padding: 15px;
+    border: 3px solid #0f0;
+    background: rgba(0, 255, 0, 0.1);
+    color: #0f0;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.btn-primary {
+    border-color: #0f0;
+}
+
+.btn-primary:hover {
+    background: rgba(0, 255, 0, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+    transform: scale(1.05);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    border-color: #ff00ff;
+    color: #ff00ff;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 0, 255, 0.3);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+    transform: scale(1.05);
+}
+
+.btn .btn-label {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.btn .btn-desc {
+    display: block;
+    font-size: 0.8rem;
+    color: #ffff00;
+    opacity: 0.8;
+}
+
+.instructions {
+    color: #ffff00;
+    font-size: 0.9rem;
+    margin-top: 30px;
+    opacity: 0.8;
+}
+
+.game-wrapper {
+    text-align: center;
+}
+
+.level-info {
+    font-size: 1.2rem;
+    color: #ff00ff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #ff00ff;
+    letter-spacing: 2px;
+}
+
+#gameCanvas {
+    border: 4px solid #ff00ff;
+    background: #000;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+    max-width: 100%;
+    height: auto;
+}
+
+.controls-info {
+    color: #0f0;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    opacity: 0.7;
+}
+
+.pause-menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid #ffff00;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.95);
+    box-shadow: 0 0 50px rgba(255, 255, 0, 0.6);
+    text-align: center;
+    z-index: 100;
+    min-width: 300px;
+}
+
+.pause-menu h2 {
+    font-size: 2rem;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 101;
+}
+
+.game-over-content {
+    border: 4px solid #ff0000;
+    padding: 50px;
+    background: rgba(255, 0, 0, 0.1);
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.6);
+}
+
+.game-over-content h2 {
+    font-size: 2.5rem;
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.game-over-content p {
+    font-size: 1.3rem;
+    color: #ffff00;
+    margin-bottom: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .stat-box {
+        min-width: 90px;
+        padding: 8px 15px;
+    }
+
+    .stat-box .label {
+        font-size: 0.7rem;
+    }
+
+    .stat-box .value {
+        font-size: 1.4rem;
+    }
+
+    .menu {
+        padding: 25px;
+    }
+
+    .menu h2 {
+        font-size: 1.5rem;
+    }
+
+    #gameCanvas {
+        max-width: 100%;
+    }
+
+    .pause-menu {
+        min-width: 250px;
+        padding: 25px;
+    }
+
+    .pause-menu h2 {
+        font-size: 1.5rem;
+    }
+
+    .game-over-content {
+        padding: 30px;
+    }
+
+    .game-over-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .game-over-content p {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .btn .btn-label {
+        font-size: 1rem;
+    }
+
+    .btn .btn-desc {
+        font-size: 0.7rem;
+    }
+
+    .instructions {
+        font-size: 0.8rem;
+    }
+
+    .controls-info {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .header {
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-box {
+        min-width: 70px;
+        padding: 5px 10px;
+    }
+
+    .stat-box .label {
+        font-size: 0.6rem;
+    }
+
+    .stat-box .value {
+        font-size: 1.1rem;
+    }
+
+    .menu {
+        padding: 15px;
+    }
+
+    .menu h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        max-width: 100%;
+        margin: 10px auto;
+    }
+}
